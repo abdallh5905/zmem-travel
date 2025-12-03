@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>زمازم ترافيل - عودات عمرة إلى الرياض وحجز فنادق مكة والمدينة</title>
+
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #022c3a;      /* أزرق مخضر داكن */
+            --primary-soft: #064255;
+            --secondary: #FFFFFF;
+            --accent: #ffcc33;       /* ذهبي */
+            --accent-soft: #fff4cc;
+            --light-bg: #f3f6f8;
+            --light-card: #ffffff;
+            --dark-gold: #b8941f;
+            --gray: #60727d;
+            --line-soft: rgba(255,255,255,0.12);
+            --whatsapp: #25D366;
+            --call: #1E88E5;
+            --blue-soft: #e7f1ff;
+            --blue-strong: #1E88E5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        h1, h2, h3, h4 {
+            font-family: 'Cairo', sans-serif;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        h1 { font-size: 3rem; }
+        h2 {
+            font-size: 2.4rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 110px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--dark-gold));
+            border-radius: 999px;
+        }
+
+        p {
+            margin-bottom: 0.8rem;
+            font-size: 1.05rem;
+            color: var(--gray);
+        }
+
+        section {
+            padding: 90px 0;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        a { text-decoration: none; }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            border-radius: 999px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-decoration: none;
+            font-size: 0.98rem;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            gap: 6px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            background: radial-gradient(circle at 0 0, rgba(255,255,255,0.35), transparent 55%);
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before { opacity: 1; }
+        .btn:hover { transform: translateY(-3px); }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--dark-gold));
+            color: #1b2730;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+        }
+
+        .btn-outline-light {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.6);
+            color: #f8fbff;
+        }
+
+        .btn-whatsapp {
+            background: var(--whatsapp);
+            color: #fff;
+            box-shadow: 0 8px 18px rgba(37,211,102,0.3);
+        }
+
+        .btn-call {
+            background: var(--call);
+            color: #fff;
+            box-shadow: 0 8px 18px rgba(30,136,229,0.3);
+        }
+
+        .btn-dark {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-full {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* HEADER / NAVBAR */
+        header {
+            position: fixed;
+            inset-inline: 0;
+            top: 0;
+            z-index: 1000;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        header.scrolled {
+            background: rgba(1, 34, 46, 0.96);
+            box-shadow: 0 6px 26px rgba(0,0,0,0.35);
+            backdrop-filter: blur(12px);
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 18px;
+            background: radial-gradient(circle at 30% 20%, #fff, var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+        }
+
+        .logo-icon-circle i {
+            font-size: 1.6rem;
+            color: #1b2730;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-main {
+            font-family: 'Cairo', sans-serif;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #ffffff;
+        }
+
+        .logo-sub {
+            font-size: 0.8rem;
+            color: #d4e6f0;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .nav-links a {
+            color: #eaf3f8;
+            font-size: 0.95rem;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            border-radius: 999px;
+            background: var(--accent);
+            transition: width 0.25s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-actions .btn {
+            padding: 9px 18px;
+            font-size: 0.8rem;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 26px;
+            height: 19px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 100%;
+            height: 3px;
+            border-radius: 999px;
+            background: #ffffff;
+            transition: all 0.25s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        /* MOBILE MENU */
+        .mobile-menu {
+            position: fixed;
+            top: 72px;
+            right: -100%;
+            width: 78%;
+            height: calc(100vh - 72px);
+            background: linear-gradient(145deg, #011822, #023042);
+            transition: right 0.4s ease;
+            z-index: 999;
+            box-shadow: -7px 0 25px rgba(0,0,0,0.4);
+            padding: 25px 22px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-nav-links {
+            list-style: none;
+        }
+
+        .mobile-nav-links li {
+            margin-bottom: 16px;
+        }
+
+        .mobile-nav-links a {
+            color: #f5fbff;
+            font-size: 1.06rem;
+            font-weight: 600;
+            padding: 9px 0;
+            display: block;
+            border-bottom: 1px dashed rgba(255,255,255,0.18);
+        }
+
+        .mobile-nav-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            padding: 120px 0 90px;
+            background-image:
+              linear-gradient(135deg, rgba(0,27,38,0.9), rgba(0,52,66,0.96)),
+              url('https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+            color: #fff;
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 15%, rgba(255,255,255,0.09), transparent 55%),
+                radial-gradient(circle at 80% 80%, rgba(0,0,0,0.45), transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.15fr);
+            gap: 30px;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .hero-text {
+            max-width: 620px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 13px;
+            border-radius: 999px;
+            background: rgba(0,0,0,0.28);
+            border: 1px solid rgba(255,255,255,0.25);
+            font-size: 0.9rem;
+            margin-bottom: 14px;
+        }
+
+        .hero-badge span.dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #2ecc71;
+        }
+
+        .hero-title-main {
+            font-family: 'Cairo', sans-serif;
+            font-size: 2.7rem;
+            line-height: 1.4;
+            margin-bottom: 10px;
+            color: #fffbeb;
+        }
+
+        .hero-title-main span {
+            color: var(--accent);
+        }
+
+        .hero-sub {
+            font-size: 1.05rem;
+            color: #e0f2ff;
+            margin-bottom: 18px;
+        }
+
+        .hero-typing-wrapper {
+            margin-bottom: 14px;
+            font-size: 0.98rem;
+            color: #ffeb7a;
+        }
+
+        .hero-typing {
+            display: inline-block;
+            white-space: nowrap;
+            overflow: hidden;
+            border-right: 2px solid #ffeb7a;
+            padding-left: 6px;
+            box-sizing: border-box;
+            width: 0;
+            animation: typing 4s steps(40, end) infinite alternate,
+                       caret 0.7s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to   { width: 40ch; } /* مساحة كافية لعرض الجملة بالكامل */
+        }
+
+        @keyframes caret {
+            from, to { border-right-color: transparent; }
+            50%      { border-right-color: #ffeb7a; }
+        }
+
+        .hero-bullets {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            margin-bottom: 22px;
+            font-size: 0.96rem;
+            justify-content: center;
+        }
+
+        .hero-bullets span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hero-bullets i {
+            font-size: 0.9rem;
+            color: var(--accent);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+            justify-content: center;
+        }
+
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.88rem;
+            color: #d6e9ff;
+            justify-content: center;
+        }
+
+        .hero-stat-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .hero-stat-item i {
+            color: var(--accent);
+        }
+
+        /* HERO BOOKING CARD */
+        .hero-card {
+            background: rgba(255,255,255,0.04);
+            border-radius: 26px;
+            padding: 20px 22px 24px;
+            border: 1px solid rgba(255,255,255,0.18);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.45);
+        }
+
+        .hero-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .hero-card-logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 18px;
+            background: radial-gradient(circle at 30% 20%, #fff, var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-card-logo i {
+            font-size: 1.5rem;
+            color: #1b2730;
+        }
+
+        .hero-card-title {
+            font-family: 'Cairo', sans-serif;
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: #ffffff;
+        }
+
+        .hero-card-sub {
+            font-size: 0.85rem;
+            color: #d3e7ff;
+        }
+
+        .hero-card-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+            margin: 14px 0;
+        }
+
+        .hero-card-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 12px;
+            align-items: stretch;
+        }
+
+        .hero-card-row-full {
+            grid-template-columns: 1fr;
+        }
+
+        .hero-card-row > div {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .hero-card-label {
+            font-size: 0.82rem;
+            color: #e5f1ff;
+        }
+
+        .hero-input,
+        .hero-select,
+        .hero-textarea {
+            width: 100%;
+            background: rgba(3,26,38,0.78);
+            border-radius: 999px;
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            color: #f8fcff;
+            border: 1px solid rgba(255,255,255,0.18);
+            outline: none;
+            appearance: none;
+        }
+
+        .hero-textarea {
+            border-radius: 14px;
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .hero-input::placeholder,
+        .hero-textarea::placeholder {
+            color: rgba(230,241,255,0.7);
+            font-size: 0.8rem;
+        }
+
+        .hero-select {
+            cursor: pointer;
+        }
+
+        /* هنا تعديل ظهور الخيارات عند فتح القائمة */
+        .hero-select option {
+            background-color: #022c3a;
+            color: #ffffff;
+        }
+
+        .hero-select:focus {
+            color: #ffffff;
+        }
+
+        .hero-card-note {
+            font-size: 0.8rem;
+            color: #e6f1ff;
+            margin-bottom: 10px;
+        }
+
+        .hero-card-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .hero-card-badge {
+            font-size: 0.78rem;
+            color: #fffbeb;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .hero-card-badge i {
+            color: #2ecc71;
+        }
+
+        /* SECTION INTRO */
+        .section-intro {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 40px;
+            color: var(--gray);
+        }
+
+        /* PACKAGES (HOTEL & HOUSING SERVICES) */
+        .packages {
+            background: #f7fafc;
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .package-card {
+            background: var(--light-card);
+            border-radius: 18px;
+            padding: 18px 18px 16px;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.06);
+            border: 1px solid rgba(2,44,58,0.05);
+            position: relative;
+            overflow: hidden;
+            transform: translateY(0);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+        }
+
+        .package-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 0 0, rgba(255,204,51,0.18), transparent 55%);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .package-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 35px rgba(0,0,0,0.1);
+            border-color: rgba(255,204,51,0.5);
+        }
+
+        .package-card:hover::after {
+            opacity: 1;
+        }
+
+        .package-card.highlight {
+            border-top: 3px solid var(--accent);
+        }
+
+        .package-chip {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: #856000;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .package-icon-wrap {
+            width: 46px;
+            height: 46px;
+            border-radius: 16px;
+            background: rgba(255,204,51,0.09);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+
+        .package-icon-wrap i {
+            font-size: 1.4rem;
+        }
+
+        .package-title {
+            font-size: 1.15rem;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .package-title i {
+            font-size: 1rem;
+        }
+
+        .package-sub {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+
+        .package-features {
+            list-style: none;
+            margin-bottom: 12px;
+        }
+
+        .package-features li {
+            font-size: 0.92rem;
+            padding: 5px 0;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            border-bottom: 1px dashed rgba(0,0,0,0.04);
+        }
+
+        .package-features li:last-child {
+            border-bottom: none;
+        }
+
+        .package-features li i {
+            font-size: 0.8rem;
+        }
+
+        .package-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin-top: 4px;
+        }
+
+        .package-note {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-top: 4px;
+        }
+
+        /* ألوان خاصة بكل كرت */
+        .package-rooms {
+            background: linear-gradient(135deg, #fffaf0, #ffffff);
+            border-color: rgba(255,204,51,0.45);
+        }
+
+        .package-rooms .package-icon-wrap {
+            background: rgba(255,204,51,0.18);
+        }
+
+        .package-rooms .package-icon-wrap i {
+            color: var(--dark-gold);
+        }
+
+        .package-rooms .package-title {
+            color: #7c5a00;
+        }
+
+        .package-rooms .package-features li i {
+            color: var(--dark-gold);
+            background: rgba(255,204,51,0.1);
+            border-radius: 999px;
+            padding: 5px;
+        }
+
+        .package-housing {
+            background: linear-gradient(135deg, #e9f3ff, #ffffff);
+            border-color: rgba(30,136,229,0.45);
+        }
+
+        .package-housing .package-icon-wrap {
+            background: rgba(30,136,229,0.12);
+        }
+
+        .package-housing .package-icon-wrap i {
+            color: var(--blue-strong);
+        }
+
+        .package-housing .package-title {
+            color: #0b4e96;
+        }
+
+        .package-housing .package-features li i {
+            color: var(--blue-strong);
+            background: rgba(30,136,229,0.08);
+            border-radius: 999px;
+            padding: 5px;
+        }
+
+        /* WHY US */
+        .why-us {
+            background: #ffffff;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+            gap: 24px;
+            justify-items: center;
+        }
+
+        .why-card {
+            background: var(--light-card);
+            border-radius: 18px;
+            padding: 20px 18px;
+            box-shadow: 0 10px 26px rgba(0,0,0,0.04);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(2,44,58,0.06);
+        }
+
+        .why-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            border: 2px dashed rgba(255,204,51,0.4);
+            opacity: 0;
+            transform: scale(0.96);
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .why-card:hover::before {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .why-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 20px;
+            background: radial-gradient(circle at 30% 20%, #fff, rgba(255,204,51,0.4));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .why-icon i {
+            color: var(--primary);
+            font-size: 1.7rem;
+        }
+
+        .why-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+
+        .why-card p {
+            font-size: 0.95rem;
+        }
+
+        /* BUSES */
+        .buses {
+            background: radial-gradient(circle at top, #f5fbff, #ffffff);
+        }
+
+        .buses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+            gap: 24px;
+        }
+
+        .bus-card {
+            background: var(--light-card);
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 14px 35px rgba(0,0,0,0.07);
+            position: relative;
+        }
+
+        .bus-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 10% 0%, rgba(255,255,255,0.8), transparent 55%),
+                radial-gradient(circle at 90% 100%, rgba(30,136,229,0.12), transparent 55%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bus-image-container {
+            height: 190px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .bus-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .bus-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            padding: 4px 13px;
+            border-radius: 999px;
+            background: var(--accent);
+            color: #1b2730;
+            font-size: 0.8rem;
+            font-weight: 700;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+        }
+
+        .bus-content {
+            padding: 18px 18px 20px;
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(135deg, rgba(2,44,58,0.02), rgba(2,44,58,0.08));
+        }
+
+        .bus-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #022c3a;
+        }
+
+        .bus-title::before {
+            content: '\f207';
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            font-size: 1rem;
+            color: var(--accent);
+            background: rgba(255,204,51,0.18);
+            border-radius: 999px;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bus-features {
+            list-style: none;
+            margin-bottom: 12px;
+        }
+
+        .bus-features li {
+            font-size: 0.94rem;
+            padding: 4px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .bus-features li i {
+            width: 30px;
+            height: 30px;
+            text-align: center;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.9);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            color: var(--accent);
+        }
+
+        .bus-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #001721;
+            color: #ffffff;
+            padding: 60px 0 28px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);
+            gap: 26px;
+            margin-bottom: 30px;
+        }
+
+        .footer-logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .footer-logo-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 18px;
+            background: radial-gradient(circle at 30% 20%, #fff, var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-logo-icon i {
+            color: #1b2730;
+            font-size: 1.6rem;
+        }
+
+        .footer-logo-main {
+            font-family: 'Cairo', sans-serif;
+            font-weight: 800;
+            font-size: 1.15rem;
+        }
+
+        .footer-logo-sub {
+            font-size: 0.85rem;
+            color: #c4d7e5;
+        }
+
+        .footer-about p {
+            font-size: 0.92rem;
+            color: #d0e1f0;
+            margin-bottom: 10px;
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.92rem;
+            color: #d4e5f2;
+            margin-bottom: 6px;
+        }
+
+        .footer-contact i {
+            color: var(--accent);
+        }
+
+        .footer-col-title {
+            font-size: 1.02rem;
+            margin-bottom: 10px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 6px;
+        }
+
+        .footer-links a {
+            font-size: 0.9rem;
+            color: #d0e1f0;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .footer-links a i {
+            font-size: 0.75rem;
+            color: var(--accent);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #9db3c4;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            padding-top: 14px;
+        }
+
+        .copyright a {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .copyright a:hover {
+            text-decoration: underline;
+        }
+
+        /* FLOATING CONTACT BUTTONS */
+        .floating-buttons {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 900;
+        }
+
+        .floating-btn {
+            width: 54px;
+            height: 54px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 1.35rem;
+            box-shadow: 0 10px 26px rgba(0,0,0,0.28);
+            transition: all 0.25s ease;
+        }
+
+        .floating-btn.call {
+            background: var(--call);
+        }
+
+        .floating-btn.whatsapp {
+            background: var(--whatsapp);
+        }
+
+        .floating-btn:hover {
+            transform: translateY(-3px) scale(1.04);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+            .nav-links,
+            .nav-actions {
+                display: none;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .hero-inner {
+                grid-template-columns: minmax(0,1fr);
+            }
+            .hero-card {
+                max-width: 420px;
+                margin: 0 auto;
+                margin-top: 32px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.1rem; }
+            h2 { font-size: 2rem; }
+            .hero {
+                padding: 115px 0 70px;
+            }
+            .hero-title-main {
+                font-size: 2rem;
+            }
+            section {
+                padding: 70px 0;
+            }
+            .footer-grid {
+                grid-template-columns: minmax(0,1fr);
+            }
+            .floating-buttons {
+                left: 18px;
+                bottom: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title-main {
+                font-size: 1.8rem;
+            }
+            .hero-bullets {
+                font-size: 0.9rem;
+            }
+            .btn {
+                padding: 12px 22px;
+            }
+            .floating-btn {
+                width: 50px;
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#home" class="logo-wrap">
+                    <div class="logo-icon-circle">
+                        <i class="fas fa-bus-simple"></i>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-main">زمازم ترافيل</span>
+                        <span class="logo-sub">عودات عمرة وحجز فنادق مكة والمدينة</span>
+                    </div>
+                </a>
+
+                <ul class="nav-links">
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#packages">حجز الغرف والتسكين</a></li>
+                    <li><a href="#why-us">لماذا زمازم ترافيل؟</a></li>
+                    <li><a href="#buses">باصات العودة</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <a href="tel:0546168729" class="btn btn-call">
+                        <i class="fas fa-phone"></i>
+                        اتصال
+                    </a>
+                    <a href="https://wa.me/966546168729" class="btn btn-whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                        واتساب
+                    </a>
+                </div>
+
+                <div class="hamburger">
+                    <span></span><span></span><span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu">
+        <ul class="mobile-nav-links">
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#packages">حجز الغرف والتسكين</a></li>
+            <li><a href="#why-us">لماذا زمازم ترافيل؟</a></li>
+            <li><a href="#buses">باصات العودة</a></li>
+            <li><a href="#contact">اتصل بنا</a></li>
+        </ul>
+        <div class="mobile-nav-actions">
+            <a href="tel:0546168729" class="btn btn-call btn-full">
+                <i class="fas fa-phone"></i>
+                اتصال مباشر
+            </a>
+            <a href="https://wa.me/966546168729" class="btn btn-whatsapp btn-full">
+                <i class="fab fa-whatsapp"></i>
+                محادثة واتساب
+            </a>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-inner">
+                <!-- TEXT SIDE -->
+                <div class="hero-text">
+                    <div class="hero-badge">
+                        <span class="dot"></span>
+                        <span>عودات عمرة • من مكة والمدينة إلى الرياض</span>
+                    </div>
+
+                    <h1 class="hero-title-main">
+                        عودتك إلى الرياض
+                        <span>أسهل مع زمازم ترافيل</span>
+                    </h1>
+
+                    <p class="hero-sub">
+                        تنظيم عودات من مكة والمدينة إلى الرياض مع حجز وتسكين فندقي
+                        في مكة المكرمة والمدينة المنورة للأفراد والعوائل.
+                    </p>
+
+                    <div class="hero-typing-wrapper">
+                        <span class="hero-typing">عودات عمرة يومية من مكة والمدينة إلى الرياض</span>
+                    </div>
+
+                    <div class="hero-bullets">
+                        <span><i class="fas fa-bus"></i> عودات من مكة والمدينة للرياض</span>
+                        <span><i class="fas fa-hotel"></i> حجز فنادق مكة والمدينة</span>
+                        <span><i class="fas fa-user-shield"></i> مناسب للعوائل والمجموعات</span>
+                        <span><i class="fas fa-tags"></i> خطط تناسب ميزانيتك</span>
+                    </div>
+
+                    <div class="hero-actions">
+                        <a href="https://wa.me/966546168729" class="btn btn-primary">
+                            <i class="fab fa-whatsapp"></i>
+                            احجز عودة أو غرفة الآن عبر واتساب
+                        </a>
+                        <a href="tel:0546168729" class="btn btn-outline-light">
+                            <i class="fas fa-phone"></i>
+                            اتصال مع منسق الرحلات والتسكين
+                        </a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="hero-stat-item">
+                            <i class="fas fa-star"></i>
+                            <span>تجارب مميزة مع ضيوف الرحمن</span>
+                        </div>
+                        <div class="hero-stat-item">
+                            <i class="fas fa-clock"></i>
+                            <span>تنسيق مستمر قبل العودة وبعدها</span>
+                        </div>
+                        <div class="hero-stat-item">
+                            <i class="fas fa-kaaba"></i>
+                            <span>خبرة في تنظيم العمرات والتسكين</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOOKING CARD -->
+                <div class="hero-card">
+                    <div class="hero-card-header">
+                        <div class="hero-card-logo">
+                            <i class="fas fa-bus"></i>
+                        </div>
+                        <div>
+                            <div class="hero-card-title">طلب حجز سريع لعودة أو غرفة فندقية</div>
+                            <div class="hero-card-sub">اختر مدينة الانطلاق، الخدمة المطلوبة، ثم أرسل طلبك عبر الواتساب</div>
+                        </div>
+                    </div>
+
+                    <div class="hero-card-divider"></div>
+
+                    <form id="bookingForm">
+                        <div class="hero-card-row">
+                            <div>
+                                <div class="hero-card-label">مدينة الانطلاق</div>
+                                <select class="hero-select" id="startCity" required>
+                                    <option value="" disabled selected>اختر المدينة</option>
+                                    <option value="مكة المكرمة">مكة المكرمة</option>
+                                    <option value="المدينة المنورة">المدينة المنورة</option>
+                                </select>
+                            </div>
+                            <div>
+                                <div class="hero-card-label">نوع الخدمة</div>
+                                <select class="hero-select" id="serviceType" required>
+                                    <option value="" disabled selected>اختر نوع الخدمة</option>
+                                    <option value="عودة إلى الرياض">عودة إلى الرياض</option>
+                                    <option value="حجز غرف فندقية">حجز غرف فندقية</option>
+                                    <option value="تسكين فندقي كامل">تسكين فندقي كامل</option>
+                                    <option value="عودة + تسكين/غرف">عودة + تسكين/غرف</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="hero-card-row">
+                            <div>
+                                <div class="hero-card-label">موعد الخدمة</div>
+                                <input type="date" id="serviceDate" class="hero-input">
+                            </div>
+                            <div>
+                                <div class="hero-card-label">عدد الأفراد</div>
+                                <input type="number" min="1" id="passengers" class="hero-input" placeholder="مثال: 4">
+                            </div>
+                        </div>
+
+                        <div class="hero-card-row hero-card-row-full">
+                            <div>
+                                <div class="hero-card-label">ملاحظات إضافية (اختياري)</div>
+                                <textarea id="notes" class="hero-textarea" rows="2" placeholder="مثال: عائلة + نفضل باص VIP أو قرب الفندق من الحرم"></textarea>
+                            </div>
+                        </div>
+                    </form>
+
+                    <p class="hero-card-note">
+                        بعد اختيار المدينة ونوع الخدمة، اضغط على "احجز الآن عبر واتساب" ليصل طلبك مباشرة إلى فريق زمـازم ترافيل مع تفاصيلك.
+                    </p>
+
+                    <div class="hero-card-actions">
+                        <button type="button" class="btn btn-whatsapp btn-full" onclick="sendWhatsApp()">
+                            <i class="fab fa-whatsapp"></i>
+                            احجز الآن عبر واتساب
+                        </button>
+                        <a href="tel:0546168729" class="btn btn-call btn-full">
+                            <i class="fas fa-phone-alt"></i>
+                            اتصال مباشر مع زمازم ترافيل
+                        </a>
+                        <div class="hero-card-badge">
+                            <i class="fas fa-check-circle"></i>
+                            تأكيد سريع – وخيارات مناسبة للعوائل والمجموعات
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PACKAGES (2 CARDS ONLY) -->
+    <section class="packages" id="packages">
+        <div class="container">
+            <h2>خدمات حجز الغرف والتسكين الفندقي</h2>
+            <p class="section-intro">
+                نوفر لك حلولاً شاملة لحجز الغرف والتسكين الفندقي في مكة المكرمة والمدينة المنورة،
+                مع خيارات متعددة تناسب جميع الميزانيات، سواء كنت بحاجة لغرفة واحدة أو تسكين كامل لمجموعة.
+            </p>
+
+            <div class="packages-grid">
+                <!-- Card 1: حجز غرف فندقية -->
+                <div class="package-card highlight package-rooms">
+                    <div class="package-chip">حجز غرف</div>
+                    <div class="package-icon-wrap">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <h3 class="package-title">
+                        <i class="fas fa-door-open"></i>
+                        حجز غرف فندقية
+                    </h3>
+                    <p class="package-sub">
+                        نوفر خدمة حجز الغرف الفندقية في جميع فنادق مكة المكرمة والمدينة المنورة
+                        مع خيارات متعددة تناسب جميع الميزانيات.
+                    </p>
+                    <ul class="package-features">
+                        <li><i class="fas fa-check"></i> خيارات واسعة من 3، 4، و5 نجوم</li>
+                        <li><i class="fas fa-check"></i> إمكانية حجز غرفة فردية أو عائلية أو سويت</li>
+                        <li><i class="fas fa-check"></i> تنسيق مواعيد الدخول والخروج بما يناسب برنامجك</li>
+                        <li><i class="fas fa-check"></i> عروض خاصة للمجموعات وحجاج العمرة</li>
+                        <li><i class="fas fa-check"></i> دعم عبر الواتساب قبل وأثناء الإقامة</li>
+                    </ul>
+                    <div class="package-actions">
+                        <a href="https://wa.me/966546168729" class="btn btn-whatsapp btn-full">
+                            <i class="fab fa-whatsapp"></i>
+                            اطلب عروض حجز الغرف الآن
+                        </a>
+                        <a href="tel:0546168729" class="btn btn-dark btn-full">
+                            <i class="fas fa-phone-alt"></i>
+                            تواصل مع قسم حجز الغرف
+                        </a>
+                        <p class="package-note">
+                            مثالية لمن ينظم رحلته بنفسه ويرغب في الاستفادة من أفضل الأسعار والخيارات.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2: تسكين في جميع الفنادق -->
+                <div class="package-card package-housing">
+                    <div class="package-chip">تسكين كامل</div>
+                    <div class="package-icon-wrap">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3 class="package-title">
+                        <i class="fas fa-city"></i>
+                        تسكين في جميع الفنادق
+                    </h3>
+                    <p class="package-sub">
+                        خدمة التسكين تشمل فنادق خمس نجوم وأربع نجوم بالقرب من الحرم الشريف
+                        لتجربة مريحة وآمنة.
+                    </p>
+                    <ul class="package-features">
+                        <li><i class="fas fa-check"></i> تسكين في فنادق 4 و5 نجوم قريبة من الحرم</li>
+                        <li><i class="fas fa-check"></i> تنسيق كامل لعدد الغرف وتوزيع النزلاء</li>
+                        <li><i class="fas fa-check"></i> مناسب للعوائل الكبيرة والمجموعات والحملات</li>
+                        <li><i class="fas fa-check"></i> إمكانية إضافة وجبات (إفطار / نصف إقامة)</li>
+                        <li><i class="fas fa-check"></i> متابعة خاصة من فريق زمازم ترافيل طوال فترة الإقامة</li>
+                    </ul>
+                    <div class="package-actions">
+                        <a href="https://wa.me/966546168729" class="btn btn-whatsapp btn-full">
+                            <i class="fab fa-whatsapp"></i>
+                            اطلب تنسيق التسكين لمجموعتك
+                        </a>
+                        <a href="tel:0546168729" class="btn btn-dark btn-full">
+                            <i class="fas fa-phone-alt"></i>
+                            تحدث مع مسؤول التسكين
+                        </a>
+                        <p class="package-note">
+                            مثالية للحملات، المجموعات، والشركات التي تحتاج إلى تنظيم تسكين متكامل ومريح.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY US -->
+    <section class="why-us" id="why-us">
+        <div class="container">
+            <h2>لماذا تختار زمازم ترافيل؟</h2>
+            <p class="section-intro">
+                هدفنا أن تكون رحلتك للعمرة مكتملة من ناحية التسكين والتنقل،
+                مع عودة مريحة إلى الرياض وتنظيم دقيق لكل التفاصيل في مكة والمدينة.
+            </p>
+
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-bus"></i>
+                    </div>
+                    <h3>تنظيم عودات العمرة</h3>
+                    <p>تنظيم عودات عمرة من مكة المكرمة والمدينة المنورة إلى الرياض مع مواعيد مرنة تناسب برنامجك.</p>
+                </div>
+
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-hotel"></i>
+                    </div>
+                    <h3>تخصص في التسكين الفندقي</h3>
+                    <p>حجز وتسـكين في فنادق مختارة بعناية في مكة والمدينة، قريبة من الحرم قدر الإمكان.</p>
+                </div>
+
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3>متابعة عبر واتساب</h3>
+                    <p>متابعة مستمرة عبر الواتساب لأي تعديل أو استفسار قبل وأثناء وبعد الرحلة.</p>
+                </div>
+
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>حلول للعوائل والمجموعات</h3>
+                    <p>تجهيز حلول خاصة للعوائل، الحملات، والمجموعات الكبيرة في السكن والعودات.</p>
+                </div>
+
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <h3>خيارات ميزانية متنوعة</h3>
+                    <p>من غرف اقتصادية إلى تسكين فاخر، مع وضوح كامل في الأسعار والخدمات.</p>
+                </div>
+
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-kaaba"></i>
+                    </div>
+                    <h3>خبرة في خدمة ضيوف الرحمن</h3>
+                    <p>فريق لديه خبرة في تنظيم العمرات وخدمة ضيوف الرحمن في مكة والمدينة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BUSES -->
+    <section class="buses" id="buses">
+        <div class="container">
+            <h2>باصات العودة من مكة والمدينة إلى الرياض</h2>
+            <p class="section-intro">
+                نستخدم باصات حديثة ومريحة لرحلات العودة من مكة المكرمة والمدينة المنورة إلى الرياض،
+                مع خيارات اقتصادية وVIP لتناسب جميع الاحتياجات.
+            </p>
+
+            <div class="buses-grid">
+                <!-- ECONOMIC BUS -->
+                <div class="bus-card">
+                    <div class="bus-image-container">
+                        <div class="bus-badge">اقتصادية</div>
+                        <img src="https://tawaf-kaaba.site/img/e2c3805e-95e8-492a-b6b2-6ce853421823.jpeg" alt="باص اقتصادي">
+                    </div>
+                    <div class="bus-content">
+                        <h3 class="bus-title">باصات اقتصادية مريحة للعودة</h3>
+                        <ul class="bus-features">
+                            <li><i class="fas fa-check"></i> 4 صفوف – باصات حديثة ونظيفة</li>
+                            <li><i class="fas fa-check"></i> مقاعد مريحة مع مساحة جيدة للأرجل</li>
+                            <li><i class="fas fa-check"></i> تكييف مركزي قوي طوال الرحلة</li>
+                            <li><i class="fas fa-check"></i> رحلات شبه يومية من مكة والمدينة إلى الرياض</li>
+                            <li><i class="fas fa-check"></i> أسطول متجدد وصيانة مستمرة</li>
+                        </ul>
+                        <div class="bus-actions">
+                            <a href="https://wa.me/966546168729" class="btn btn-whatsapp btn-full">
+                                <i class="fab fa-whatsapp"></i>
+                                استفسر عن المقاعد المتاحة
+                            </a>
+                            <a href="tel:0546168729" class="btn btn-dark btn-full">
+                                <i class="fas fa-phone-alt"></i>
+                                اتصال مع منسق العودة
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIP BUS -->
+                <div class="bus-card">
+                    <div class="bus-image-container">
+                        <div class="bus-badge">VIP فاخرة</div>
+                        <img src="https://tawaf-kaaba.site/img/3c18d127-08b5-4d6d-8461-58ee715c5911.jpeg" alt="باص VIP">
+                    </div>
+                    <div class="bus-content">
+                        <h3 class="bus-title">باصات VIP فاخرة للعودة</h3>
+                        <ul class="bus-features">
+                            <li><i class="fas fa-check"></i> 3 صفوف فقط لمزيد من الراحة</li>
+                            <li><i class="fas fa-check"></i> مقاعد جلد فاخرة قابلة للإمالة</li>
+                            <li><i class="fas fa-check"></i> أحدث طرازات الباصات</li>
+                            <li><i class="fas fa-check"></i> نظام إنارة ومناخ مريح أثناء الطريق</li>
+                            <li><i class="fas fa-check"></i> مثالية لكبار السن والضيوف المميزين</li>
+                        </ul>
+                        <div class="bus-actions">
+                            <a href="https://wa.me/966546168729" class="btn btn-whatsapp btn-full">
+                                <i class="fab fa-whatsapp"></i>
+                                اطلب عرض VIP للمواصلات
+                            </a>
+                            <a href="tel:0546168729" class="btn btn-dark btn-full">
+                                <i class="fas fa-phone-alt"></i>
+                                اتصل للتنسيق والحجز
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo-wrap">
+                        <div class="footer-logo-icon">
+                            <i class="fas fa-bus-simple"></i>
+                        </div>
+                        <div>
+                            <div class="footer-logo-main">زمازم ترافيل</div>
+                            <div class="footer-logo-sub">لعودات العمرة والتسكين الفندقي بمكة والمدينة</div>
+                        </div>
+                    </div>
+                    <div class="footer-about">
+                        <p>
+                            زمازم ترافيل تهتم بكل تفاصيل عودتك من مكة المكرمة والمدينة المنورة إلى الرياض،
+                            مع تنظيم حجز الغرف والتسكين الفندقي لتجربة مريحة وآمنة بإذن الله.
+                        </p>
+                        <div class="footer-contact">
+                            <p><i class="fas fa-phone"></i> 0546168729</p>
+                            <p><i class="fab fa-whatsapp"></i> 0546168729</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="footer-col-title">روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-angle-left"></i> الرئيسية</a></li>
+                        <li><a href="#packages"><i class="fas fa-angle-left"></i> حجز الغرف والتسكين</a></li>
+                        <li><a href="#why-us"><i class="fas fa-angle-left"></i> لماذا زمازم ترافيل؟</a></li>
+                        <li><a href="#buses"><i class="fas fa-angle-left"></i> باصات العودة</a></li>
+                        <li><a href="#contact"><i class="fas fa-angle-left"></i> اتصل بنا</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-col-title">خدماتنا</h4>
+                    <ul class="footer-links">
+                        <li><a href="#buses"><i class="fas fa-angle-left"></i> عودات عمرة من مكة والمدينة إلى الرياض</a></li>
+                        <li><a href="#packages"><i class="fas fa-angle-left"></i> حجز غرف فندقية بمكة والمدينة</a></li>
+                        <li><a href="#packages"><i class="fas fa-angle-left"></i> تسكين كامل في فنادق 4 و5 نجوم</a></li>
+                        <li><a href="#buses"><i class="fas fa-angle-left"></i> باصات اقتصادية</a></li>
+                        <li><a href="#buses"><i class="fas fa-angle-left"></i> باصات VIP فاخرة</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                © 2025 زمازم ترافيل لعودات العمرة والتسكين الفندقي. جميع الحقوق محفوظة.
+                <br>
+                تصميم وإنشاء
+                <a href="https://wa.me/201025116712" target="_blank" rel="noopener">
+                    عبدالله محمد
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING CONTACT BUTTONS -->
+    <div class="floating-buttons">
+        <a href="tel:0546168729" class="floating-btn call">
+            <i class="fas fa-phone"></i>
+        </a>
+        <a href="https://wa.me/966546168729" class="floating-btn whatsapp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const mobileMenu = document.querySelector('.mobile-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.mobile-nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Header Scroll Background
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 40) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // WhatsApp Booking
+        function sendWhatsApp() {
+            const startCityEl = document.getElementById('startCity');
+            const serviceTypeEl = document.getElementById('serviceType');
+            const dateEl = document.getElementById('serviceDate');
+            const passengersEl = document.getElementById('passengers');
+            const notesEl = document.getElementById('notes');
+
+            const startCity = startCityEl.value;
+            const serviceType = serviceTypeEl.value;
+            const serviceDate = dateEl.value;
+            const passengers = passengersEl.value;
+            const notes = notesEl.value.trim();
+
+            if (!startCity || !serviceType) {
+                alert('من فضلك اختر مدينة الانطلاق ونوع الخدمة أولاً.');
+                return;
+            }
+
+            let message = 'طلب حجز من موقع زمازم ترافيل:\n';
+            message += 'مدينة الانطلاق: ' + startCity + '\n';
+            message += 'نوع الخدمة: ' + serviceType + '\n';
+
+            if (serviceDate) {
+                message += 'موعد الخدمة: ' + serviceDate + '\n';
+            }
+
+            if (passengers) {
+                message += 'عدد الأفراد: ' + passengers + '\n';
+            }
+
+            if (notes) {
+                message += 'ملاحظات إضافية: ' + notes + '\n';
+            }
+
+            const whatsappNumber = '966546168729';
+            const url = 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(message);
+
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
